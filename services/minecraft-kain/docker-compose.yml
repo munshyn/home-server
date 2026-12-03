@@ -1,0 +1,57 @@
+# Minecraft "Kain" server: Fabric 1.21.1, the original modded world (currently stopped).
+# Only one Minecraft server can use port 25565 at a time; stop Explore before starting this one.
+
+services:
+  minecraft-server:
+    image: itzg/minecraft-server:java21   # 1.21.1 targets Java 21; pinned so image updates can't change it
+    container_name: kain-mc
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      TYPE: "FABRIC"
+      VERSION: "1.21.1"
+      EULA: "TRUE"
+      DIFFICULTY: "normal"
+      MODE: "survival"
+      SERVER_NAME: "kain"
+      MOTD: "Kain"
+
+      MEMORY: "5G"
+      USE_AIKAR_FLAGS: "true"
+      VIEW_DISTANCE: "8"
+      SIMULATION_DISTANCE: "6"
+
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      WHITELIST: "${WHITELIST}"
+      OPS: "${OPS}"
+
+      # Pinned jars for 1.21.1 (exact versions, as originally built)
+      MODS: |
+        https://cdn.modrinth.com/data/P7dR8mSH/versions/9YVrKY0Z/fabric-api-0.115.0%2B1.21.1.jar
+        https://cdn.modrinth.com/data/fALzjamp/versions/dPliWter/Chunky-1.4.16.jar
+        https://cdn.modrinth.com/data/XaDC71GB/versions/GyOXVW9s/lithostitched-fabric-1.21.1-1.4.5.jar
+        https://cdn.modrinth.com/data/8oi3bsk5/versions/MuJMtPGQ/Terralith_1.21.x_v2.5.8.jar
+        https://cdn.modrinth.com/data/lWDHr9jE/versions/1ow108KF/tectonic-fabric-1.21.1-2.4.3.jar
+        https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar
+        https://cdn.modrinth.com/data/VSNURh3q/versions/HqusQu7H/c2me-fabric-mc1.21.1-0.3.0%2Balpha.0.317.jar
+        https://cdn.modrinth.com/data/hl5OLM95/versions/wIVsGybb/Geophilic%20v3.2%20f15-61.jar
+        https://cdn.modrinth.com/data/j3FONRYr/versions/oOvJd4xF/Structory_Towers_1.21.x_v1.0.10.jar
+        https://cdn.modrinth.com/data/tpehi7ww/versions/EUlNXs9V/dungeons-and-taverns-v4.4.4.jar
+        https://cdn.modrinth.com/data/lhGA9TYQ/versions/Wto0RchG/architectury-13.0.8-fabric.jar
+        https://cdn.modrinth.com/data/9s6osm5g/versions/HpMb5wGb/cloth-config-15.0.140-fabric.jar
+        https://cdn.modrinth.com/data/8DfbfASn/versions/4eH50FuY/DungeonsArise-1.21.x-2.1.60-fabric-release.jar
+        https://cdn.modrinth.com/data/fgmhI8kH/versions/zS07WlzI/%5Bfabric%5Dctov-3.5.5.jar
+        https://cdn.modrinth.com/data/mb68eIfx/versions/5Ldpp3lm/SkyVillages-1.0.6-1.21.x-fabric-release.jar
+        https://cdn.modrinth.com/data/ZVzW5oNS/versions/7mVvV9Th/Incendium_1.21.x_v5.4.4.jar
+
+      # Performance mods added later, resolved automatically for 1.21.1
+      MODRINTH_PROJECTS: |
+        lithium
+        ferrite-core
+        spark
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

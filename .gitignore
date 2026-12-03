@@ -1,0 +1,16 @@
+# --- Secrets: never commit these ---
+# Each service keeps real values in .env; the committed .env.example shows the shape.
+.env
+
+# --- Runtime data: lives on the server, not in Git ---
+# Worlds, mods, logs and backups are large and change constantly.
+**/data/
+**/backups/
+**/logs/
+
+# --- Editor / OS / Python clutter ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/

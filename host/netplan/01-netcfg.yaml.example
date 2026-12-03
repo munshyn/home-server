@@ -1,0 +1,23 @@
+# /etc/netplan/01-netcfg.yaml
+# Ethernet preferred, Wi-Fi as fallback. Neither blocks boot if missing.
+# Install:  sudo cp 01-netcfg.yaml /etc/netplan/ && sudo chmod 600 /etc/netplan/01-netcfg.yaml
+# Apply:    sudo netplan try      (auto-reverts after 120 s unless confirmed)
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp2s0:                      # onboard Ethernet
+      dhcp4: true
+      optional: true
+      dhcp4-overrides:
+        route-metric: 100        # lower metric wins: prefer Ethernet
+  wifis:
+    wlp3s0:                      # Wi-Fi
+      dhcp4: true
+      optional: true
+      dhcp4-overrides:
+        route-metric: 600        # backup route
+      access-points:
+        "YOUR_SSID":
+          password: "YOUR_WIFI_PASSWORD"

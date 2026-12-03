@@ -1,0 +1,18 @@
+# Keeps the Minecraft DNS record pointed at the home connection's current public IPv4.
+# Replaces DuckDNS. Runs hardened: non-root, read-only filesystem, no Linux capabilities.
+
+services:
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:latest
+    container_name: cloudflare-ddns
+    network_mode: host               # detect the real public IP without Docker NAT in the way
+    restart: unless-stopped
+    user: "1000:1000"                # run as the normal user, not root
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    environment:
+      CLOUDFLARE_API_TOKEN: "${CLOUDFLARE_API_TOKEN}"   # scoped token: Zone.DNS Edit on one zone only
+      DOMAINS: "${DOMAINS}"                             # e.g. mc.example.com
+      PROXIED: "false"                                  # Minecraft is not HTTP: must be DNS-only (grey cloud)
+      IP6_PROVIDER: "none"                              # router blocks inbound IPv6; publish IPv4 only

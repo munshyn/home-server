@@ -1,0 +1,75 @@
+# Minecraft "Explore" server: Fabric 26.3, exploration-focused, tuned for a dual-core laptop.
+# Every mod is server-side only, so players join with an unmodded client.
+#
+# Usage (on the server, from this folder):
+#   cp .env.example .env && nano .env     # fill in player names
+#   docker compose up -d
+#   docker compose logs -f
+
+services:
+  minecraft-server:
+    image: itzg/minecraft-server:java25   # Minecraft 26.x needs Java 25 (class file version 69)
+    container_name: explore-mc
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      # --- Core ---
+      TYPE: "FABRIC"
+      VERSION: "26.3"
+      EULA: "TRUE"
+      MOTD: "Bergooner"
+      DIFFICULTY: "normal"
+      MODE: "survival"
+
+      # --- Performance (8 GB RAM, 2 cores / 4 threads) ---
+      MEMORY: "5G"                 # heap; Java adds ~1 GB overhead on top
+      USE_AIKAR_FLAGS: "true"      # tuned G1 garbage collection, shorter GC pauses
+      VIEW_DISTANCE: "8"           # chunks sent to clients
+      SIMULATION_DISTANCE: "6"     # chunks actively ticked (the CPU-heavy part)
+
+      # --- Access control ---
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      WHITELIST: "${WHITELIST}"    # from .env
+      OPS: "${OPS}"                # from .env
+
+      # --- Mods (resolved from Modrinth for VERSION + TYPE) ---
+      MODRINTH_DOWNLOAD_DEPENDENCIES: "required"
+      MODRINTH_PROJECTS: |
+        fabric-api
+
+        terralith
+        tectonic
+        geophilic
+        nullscape
+
+        dungeons-and-taverns
+        structory
+        structory-towers
+        ct-overhaul-village
+        cloth-config
+        moogs-voyager-structures
+        mes-moogs-end-structures
+        mns-moogs-nether-structures
+        explorify
+        tidal-towns
+        hopo-better-ruined-portals
+        hopo-better-mineshaft
+
+        lithium
+        ferrite-core
+        c2me-fabric:alpha
+        scalablelux:alpha
+        krypton
+        alternate-current
+        clumps
+        spark
+        chunky
+
+        teleport-commands
+        disconnect-packet-fix
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
